@@ -30,6 +30,9 @@ public class Voiture {
 	 */
 	public void entreAuGarage(Garage g) throws IllegalStateException {
 		// Et si la voiture est déjà dans un garage ?
+		if(this.estDansUnGarage()){
+				throw new IllegalStateException("La voiture est déjà dans un garage");
+		}
 
 		Stationnement s = new Stationnement(this, g);
 		myStationnements.add(s);
@@ -42,10 +45,14 @@ public class Voiture {
 	 * @throws IllegalStateException si la voiture n'est pas dans un garage
 	 */
 	public void sortDuGarage() throws IllegalStateException {
-		throw new UnsupportedOperationException("Pas encore implémenté");
 		// TODO: Implémenter cette méthode
+		if(!this.estDansUnGarage()){
+			throw new IllegalStateException("La voiture n'est pas dans le garage");
+		}
 		// Trouver le dernier stationnement de la voiture
+		Stationnement stationnement = myStationnements.get(myStationnements.size()-1);
 		// Terminer ce stationnement
+		stationnement.terminer();
 	}
 
 	/**
@@ -55,8 +62,14 @@ public class Voiture {
 	 */
 	public Set<Garage> garagesVisites() {
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
-	}
+		Set<Garage> garages = new HashSet<>();
+		for (int i=0; i<myStationnements.size(); i++){
+			Stationnement stationnement = myStationnements.get(i);
+			Garage garage = stationnement.getGarageVisite();
+			garages.add(garage);
+		}
+		return garages;
+	}	
 
 	/**
 	 * Détermine si la voiture est actuellement dans un garage
@@ -65,7 +78,13 @@ public class Voiture {
 	 */
 	public boolean estDansUnGarage() {
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		if(myStationnements.isEmpty() == true){
+			return false;
+		}
+		Stationnement dernier = myStationnements.get(myStationnements.size() - 1);
+		return dernier.estEnCours();
+		
+		//throw new UnsupportedOperationException("Pas encore implémenté");
 		// Vrai si il y a des stationnements et le dernier stationnement est en cours
 	}
 
@@ -88,8 +107,16 @@ public class Voiture {
 	 */
 
 	public void imprimeStationnements(PrintStream out) {
+		Set<Garage>garages= this.garagesVisites();
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		for(Garage garage : garages){
+			out.println(garage + ":");
+			for (Stationnement stationnement :myStationnements){
+					if(stationnement.getGarageVisite().equals(garage)){
+						out.println("     " + stationnement);
+					}
+			}
+		}
 		// Utiliser les méthodes toString() de Garage et Stationnement
 
 	}
